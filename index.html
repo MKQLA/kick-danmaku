@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick 弹幕 · 把直播间聊天变成滚动弹幕</title>
+<meta name="description" content="Edge 扩展：把 kick.com 直播间右侧聊天变成 B 站式滚动弹幕，只在画面内飘、支持全屏、屏蔽词与点弹幕抄一句。">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0c0e;
+    --panel: #141619;
+    --line: #23262a;
+    --text: #e9ecef;
+    --muted: #98a0a8;
+    --green: #53fc18;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #12300a 0%, var(--bg) 60%) no-repeat, var(--bg);
+    color: var(--text);
+    font: 16px/1.7 "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 64px 22px 80px; }
+
+  header { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 54px; height: 54px; border-radius: 13px;
+    background: var(--green);
+    display: grid; place-items: center;
+    box-shadow: 0 10px 30px rgba(83, 252, 24, .18);
+    flex: none;
+  }
+  .logo svg { display: block; }
+  .brand { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+  .brand small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+  h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.25; letter-spacing: -1px;
+    margin: 46px 0 14px;
+  }
+  h1 em { font-style: normal; color: var(--green); }
+  .lede { color: #c7ccd1; font-size: 18px; max-width: 640px; }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 8px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px;
+    font-weight: 700; font-size: 15px; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--green); color: #06140a; }
+  .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: #121417; }
+  .btn-ghost:hover { text-decoration: none; border-color: #3a3f45; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; color: #ffd479;
+    background: rgba(255, 212, 121, .1);
+    border: 1px solid rgba(255, 212, 121, .28);
+    padding: 5px 11px; border-radius: 999px; margin-top: 14px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd479; }
+
+  section { margin-top: 64px; }
+  h2 { font-size: 20px; margin: 0 0 18px; letter-spacing: -.2px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 18px 16px;
+  }
+  .card h3 { font-size: 15px; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .k { color: var(--green); font-weight: 700; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li {
+    counter-increment: s; position: relative;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px 14px 54px; color: #cfd4d9; font-size: 15px;
+  }
+  ol.steps li::before {
+    content: counter(s);
+    position: absolute; left: 16px; top: 14px;
+    width: 24px; height: 24px; border-radius: 7px;
+    background: rgba(83, 252, 24, .14); color: var(--green);
+    display: grid; place-items: center; font-weight: 800; font-size: 13px;
+  }
+  code {
+    background: #1b1e21; border: 1px solid var(--line);
+    padding: 1px 6px; border-radius: 5px; font-size: 13px; color: #b9d7ff;
+  }
+
+  footer {
+    margin-top: 70px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: #7f868d; font-size: 13.5px;
+    display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between;
+  }
+  footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <rect x="3" y="6"  width="24" height="5" rx="2.5" fill="#06140a"/>
+        <rect x="5" y="13" width="20" height="5" rx="2.5" fill="#06140a"/>
+        <rect x="3" y="20" width="24" height="5" rx="2.5" fill="#06140a"/>
+      </svg>
+    </div>
+    <div class="brand">
+      Kick 弹幕
+      <small>Danmaku overlay for kick.com</small>
+    </div>
+  </header>
+
+  <h1>把直播间右侧的聊天，<br>变成<em>从右往左飘</em>的弹幕。</h1>
+  <p class="lede">只在真实画面里飘、不进 16:9 黑边；全屏时鼠标移到下方就能唤出聊天条，回车直接发。为「只想安静看直播」的观众做的。</p>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="#install">怎么安装</a>
+    <a class="btn btn-ghost" href="privacy.html">隐私政策</a>
+  </div>
+  <div class="badge"><span class="dot"></span>Microsoft Edge 加载项商店审核中，通过后这里会换成「一键安装」</div>
+
+  <section>
+    <h2>它能做什么</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>只画在画面内</h3>
+        <p>按播放器比例算出画面矩形，弹幕不会飞进黑边；<span class="k">全屏</span>、影院模式、窗口缩放都自动跟随。</p>
+      </div>
+      <div class="card">
+        <h3>顺手挡住碍事的</h3>
+        <p>一键隐藏右侧聊天栏（消息照收、弹幕不断流）或左侧频道栏；关键词与 <span class="k">/正则/</span> 屏蔽，等级标签自动剔除。</p>
+      </div>
+      <div class="card">
+        <h3>全屏也能说话</h3>
+        <p>鼠标移到画面下方，唤出 Kick 原生聊天条，<span class="k">回车即发</span>；移开自动收起，不挡视线。</p>
+      </div>
+      <div class="card">
+        <h3>点一下就抄一句</h3>
+        <p>点任意弹幕或聊天消息，文字直接填进输入框——只是帮打字，发不发由你决定。</p>
+      </div>
+      <div class="card">
+        <h3>不打扰的细节</h3>
+        <p>悬停暂停、同屏上限、速度/字号/透明度可调；右下角按钮可拖动并记住位置，双击复位。</p>
+      </div>
+      <div class="card">
+        <h3>边界很清楚</h3>
+        <p>只对 <span class="k">kick.com</span> 生效，无网络请求、不收集数据、不使用远程代码。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>现在怎么装（商店审核通过前）</h2>
+    <ol class="steps">
+      <li>拿到分享包 <code>kick-danmaku-*-share.zip</code>（在 <a href="https://github.com/MKQLA/kick-danmaku">GitHub 仓库</a> 或向我索取）并解压。</li>
+      <li>浏览器地址栏打开 <code>edge://extensions</code>，左下角打开「开发人员模式」。</li>
+      <li>点「加载解压缩的扩展」，选择解压后<b>里面那层</b>（能直接看到 <code>manifest.json</code> 的文件夹）。</li>
+      <li>打开任意直播间并刷新，右下角出现绿色「弹」按钮即生效。</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>第三方工具，与 kick.com 无隶属关系；「Kick」为其权利人商标。</span>
+    <span class="links">
+      <a href="privacy.html">隐私政策</a>
+      <a href="https://github.com/MKQLA/kick-danmaku">GitHub</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
