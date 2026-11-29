@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick 弹幕 · 隐私政策</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 20px 80px;
+    background: #0e0f11; color: #e8eaed;
+    font: 16px/1.75 "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.4px; }
+  .meta { color: #8b9299; font-size: 14px; margin-bottom: 34px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; padding-left: 10px; border-left: 3px solid #53fc18; }
+  p, li { color: #d3d7db; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  code { background: #1b1d20; padding: 2px 6px; border-radius: 5px; font-size: 14px; color: #b9d7ff; }
+  .card { background: #16181b; border: 1px solid #26292d; border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+  .card strong { color: #53fc18; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #26292d; vertical-align: top; }
+  th { color: #9aa1a8; font-weight: 600; }
+  footer { margin-top: 46px; color: #7f868d; font-size: 14px; }
+  a { color: #53fc18; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kick 弹幕 · 隐私政策</h1>
+  <div class="meta">适用于 Microsoft Edge 加载项「Kick 弹幕」 · 最后更新：2026-11-29</div>
+
+  <div class="card">
+    <strong>一句话结论：</strong>这个扩展不收集、不传输、不出售任何数据。它只在你打开 kick.com 直播间时，于本机读取页面上的聊天内容并绘制成弹幕；所有设置也只存在你本机浏览器里。
+  </div>
+
+  <h2>1. 我们不收集什么</h2>
+  <ul>
+    <li>不收集账号信息、Cookie、登录凭据、观看记录或任何可识别个人身份的数据；</li>
+    <li>不上传你在聊天里看到或发送的内容；</li>
+    <li>不统计使用行为，没有埋点、没有分析 SDK、没有崩溃上报；</li>
+    <li>不读取、写入或修改任何网站的 Cookie 与 localStorage 业务数据（扩展自身只使用 <code>chrome.storage</code>）。</li>
+  </ul>
+
+  <h2>2. 本机存储了什么</h2>
+  <p>仅保存你主动调整的面板设置，键名为 <code>kd.settings</code>，通过浏览器提供的 <code>chrome.storage.sync</code> 存放：</p>
+  <table>
+    <tr><th>字段</th><th>用途</th></tr>
+    <tr><td>opacity / fontSize / speed / area / maxOnScreen</td><td>弹幕透明度、字号、速度、占屏高度、同屏上限</td></tr>
+    <tr><td>hoverPause / composer / clickCopy</td><td>鼠标悬停暂停、全屏聊天条、点弹幕填入聊天框</td></tr>
+    <tr><td>hideChat / hideSidebar</td><td>是否隐藏右侧聊天栏、左侧频道栏</td></tr>
+    <tr><td>block</td><td>你填写的屏蔽词与正则（纯文本）</td></tr>
+    <tr><td>fab</td><td>「弹」按钮的位置（视口比例）</td></tr>
+  </table>
+  <p>这些数据不包含任何聊天内容，卸载扩展时由浏览器一并清除。</p>
+
+  <h2>3. 在哪些网页运行</h2>
+  <p>只注入 <code>https://kick.com/*</code>（含 <code>www.kick.com</code>）的直播间页面，用于：</p>
+  <ul>
+    <li>读取右侧聊天列表的 DOM（识别新消息与表情图片）；</li>
+    <li>在播放器上方绘制弹幕层、定位到真实画面矩形；</li>
+    <li>全屏时把 Kick 自带的聊天输入框临时搬进画面底部，鼠标离开后放回原处。</li>
+  </ul>
+  <p>不会在其他任何网站运行，也不会修改 Kick 的服务器数据。</p>
+
+  <h2>4. 网络通信</h2>
+  <p>扩展代码中没有任何 <code>fetch</code>、<code>XMLHttpRequest</code>、<code>WebSocket</code> 或 <code>sendBeacon</code> 调用，也不加载任何远程脚本（无远程代码执行）。你所在页面与 Kick 服务器之间的通信，扩展不参与、不转发、不篡改。</p>
+
+  <h2>5. 权限说明</h2>
+  <table>
+    <tr><th>权限</th><th>为什么需要</th></tr>
+    <tr><td><code>storage</code></td><td>保存上面列出的面板设置，并让多个标签页同步。</td></tr>
+    <tr><td><code>https://kick.com/*</code></td><td>读取聊天 DOM、绘制弹幕层、在全屏时搬运聊天输入框。</td></tr>
+  </table>
+
+  <h2>6. 第三方</h2>
+  <p>扩展不集成任何第三方服务、SDK 或统计平台，因此不会把数据分享给任何第三方。表情图片来自 Kick 自己的页面资源，扩展只是复用已加载的图片，不额外请求。</p>
+
+  <h2>7. 儿童隐私</h2>
+  <p>扩展不面向儿童设计，也不收集任何年龄或身份信息。若直播间本身含年龄限制内容，由 Kick 平台按其规则处理，与本扩展无关。</p>
+
+  <h2>8. 政策变更</h2>
+  <p>如果将来功能变化导致数据处理方式改变（例如新增需要联网的能力），会在此页面更新并标注日期，同时在扩展商店的更新说明里写明。</p>
+
+  <h2>9. 联系方式</h2>
+  <p>关于隐私的任何疑问，可通过商店详情页的「支持」联系方式与我联系。</p>
+
+  <footer>Kick 弹幕是第三方工具，与 Kick.com 无隶属关系；「Kick」为其各自权利人的商标。</footer>
+</main>
+</body>
+</html>
