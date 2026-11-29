@@ -64,6 +64,12 @@
     border: 1px solid rgba(255, 212, 121, .28);
     padding: 5px 11px; border-radius: 999px; margin-top: 14px;
   }
+  .badge-ok {
+    color: #9ff07a;
+    background: rgba(83, 252, 24, .1);
+    border-color: rgba(83, 252, 24, .3);
+  }
+  .badge-ok .dot { background: #53fc18; }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd479; }
 
   section { margin-top: 64px; }
@@ -124,11 +130,11 @@
   <p class="lede">只在真实画面里飘、不进 16:9 黑边；全屏时鼠标移到下方就能唤出聊天条，回车直接发。为「只想安静看直播」的观众做的。</p>
 
   <div class="cta">
-    <a class="btn btn-primary" href="https://github.com/MKQLA/kick-danmaku/releases/latest">下载安装包</a>
-    <a class="btn btn-ghost" href="#install">怎么安装</a>
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/kick-%E5%BC%B9%E5%B9%95/anooacfmoplankjfpphebjmabadjbkbk" target="_blank" rel="noopener">在 Edge 商店安装</a>
+    <a class="btn btn-ghost" href="https://github.com/MKQLA/kick-danmaku/releases/latest">下载离线包</a>
     <a class="btn btn-ghost" href="privacy.html">隐私政策</a>
   </div>
-  <div class="badge"><span class="dot"></span>Microsoft Edge 加载项商店审核中，通过后这里会换成「一键安装」</div>
+  <div class="badge badge-ok"><span class="dot"></span>已在 Microsoft Edge 加载项商店上架 · 商店搜索收录需 1–2 天，先用上面的按钮安装</div>
 
   <section>
     <h2>它能做什么</h2>
@@ -161,11 +167,11 @@
   </section>
 
   <section id="install">
-    <h2>现在怎么装（商店审核通过前）</h2>
+    <h2>安装</h2>
     <ol class="steps">
-      <li>打开 <a href="https://github.com/MKQLA/kick-danmaku/releases/latest">Releases</a>，下载 <code>kick-danmaku-1.0.2-share.zip</code> 并解压。</li>
-      <li>浏览器地址栏打开 <code>edge://extensions</code>，左下角打开「开发人员模式」。</li>
-      <li>点「加载解压缩的扩展」，选择解压后<b>里面那层</b>（能直接看到 <code>manifest.json</code> 的文件夹）。</li>
+      <li><b>推荐：</b>打开 <a href="https://microsoftedge.microsoft.com/addons/detail/kick-%E5%BC%B9%E5%B9%95/anooacfmoplankjfpphebjmabadjbkbk" target="_blank" rel="noopener">Microsoft Edge 加载项商店页面</a>，点「获取」，浏览器会自动装好。Chrome 等 Chromium 浏览器可在同一页面安装。</li>
+      <li><b>离线安装：</b>在 <a href="https://github.com/MKQLA/kick-danmaku/releases/latest">Releases</a> 下载 <code>kick-danmaku-1.0.2-share.zip</code> 并解压；地址栏打开 <code>edge://extensions</code>，左下角开启「开发人员模式」。</li>
+      <li>点「加载解压缩的扩展」，选择解压后<b>能直接看到 <code>manifest.json</code> 的那层文件夹</b>。</li>
       <li>打开任意直播间并刷新，右下角出现绿色「弹」按钮即生效。</li>
     </ol>
   </section>

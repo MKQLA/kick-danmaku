@@ -5,10 +5,11 @@
 
 这是一个 Microsoft Edge 扩展（Chromium 内核浏览器通用）。本仓库只存放**商店页面与隐私政策**，扩展本体以商店包 / 分享包的形式分发。
 
+- **商店安装 / Install from store**: <https://microsoftedge.microsoft.com/addons/detail/kick-弹幕/anooacfmoplankjfpphebjmabadjbkbk>
 - 首页 / Landing page: <https://mkqla.github.io/kick-danmaku/>
-- 下载 / Download: <https://github.com/MKQLA/kick-danmaku/releases/latest>
+- 离线包 / Release download: <https://github.com/MKQLA/kick-danmaku/releases/latest>
 - 隐私政策 / Privacy policy: <https://mkqla.github.io/kick-danmaku/privacy.html>
-- 当前版本 / Current version: **1.0.2**（Edge 加载项商店审核中）
+- 当前版本 / Current version: **1.0.2**（已在 Microsoft Edge 加载项商店上架）
 
 ---
 
@@ -47,8 +48,10 @@
 
 ## 安装 / Install
 
-### 商店（推荐，审核通过后）
-> Microsoft Edge 加载项商店审核中。通过后此处会更新为「点安装」链接。
+### 商店（推荐）
+打开 [Microsoft Edge 加载项商店页面](https://microsoftedge.microsoft.com/addons/detail/kick-弹幕/anooacfmoplankjfpphebjmabadjbkbk)，点「获取」即可。Chrome 等 Chromium 浏览器也能在同一页面安装。
+
+> 刚上架时商店**搜索**需要 1–2 天收录，用上面的直链可以直接打开。
 
 ### 手动加载（现在可用）
 1. 打开 [Releases](https://github.com/MKQLA/kick-danmaku/releases/latest)，下载 `kick-danmaku-1.0.2-share.zip` 并解压；
