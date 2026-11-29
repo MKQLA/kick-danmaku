@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35573413/README.md)
 # Kick 弹幕 · Danmaku for kick.com
 
 > 把 kick.com 直播间右侧刷屏的聊天，变成像 B 站那样从画面右往左飘过的弹幕。
@@ -7,7 +6,9 @@
 这是一个 Microsoft Edge 扩展（Chromium 内核浏览器通用）。本仓库只存放**商店页面与隐私政策**，扩展本体以商店包 / 分享包的形式分发。
 
 - 首页 / Landing page: <https://mkqla.github.io/kick-danmaku/>
+- 下载 / Download: <https://github.com/MKQLA/kick-danmaku/releases/latest>
 - 隐私政策 / Privacy policy: <https://mkqla.github.io/kick-danmaku/privacy.html>
+- 当前版本 / Current version: **1.0.2**（Edge 加载项商店审核中）
 
 ---
 
@@ -50,7 +51,7 @@
 > Microsoft Edge 加载项商店审核中。通过后此处会更新为「点安装」链接。
 
 ### 手动加载（现在可用）
-1. 下载分享包 `kick-danmaku-<version>-share.zip` 并解压；
+1. 打开 [Releases](https://github.com/MKQLA/kick-danmaku/releases/latest)，下载 `kick-danmaku-1.0.2-share.zip` 并解压；
 2. 地址栏打开 `edge://extensions`，左下角开启「开发人员模式」；
 3. 点「加载解压缩的扩展」，选择解压后**能直接看到 `manifest.json` 的那层文件夹**；
 4. 打开任意直播间并刷新，右下角出现绿色「弹」按钮即生效。
